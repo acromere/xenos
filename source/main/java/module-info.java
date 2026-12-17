@@ -17,5 +17,5 @@ module com.acromere.xenos {
 
 	exports com.acromere.xenos;
 
-	opens com.acromere.xenos to org.testfx.junit5;
+	opens com.acromere.xenos;
 }
