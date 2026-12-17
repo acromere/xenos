@@ -137,7 +137,6 @@
 				<!-- This configuration allows the JUnit test runner to find the unit tests -->
 				<configuration>
 					<argLine>
-						--add-opens=com.acromere.xenos/com.acromere.xenos=ALL-UNNAMED
 						--add-opens=org.junit.platform.commons/org.junit.platform.commons.util=ALL-UNNAMED
 						--add-opens=org.junit.platform.commons/org.junit.platform.commons.logging=ALL-UNNAMED
 					</argLine>
