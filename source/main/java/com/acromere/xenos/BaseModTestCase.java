@@ -84,7 +84,7 @@ public class BaseModTestCase<T extends Module> extends BasePartXenonTestCase {
 		// Settings Manager
 		lenient().when( settingsManager.getSettings( any( String.class ) ) ).thenReturn( new MapSettings() );
 		lenient().when( settingsManager.getSettings( any( String.class ), any( String.class ) ) ).thenReturn( new MapSettings() );
-		lenient().when( settingsManager.getResourceSettings( any( Resource.class) ) ).thenReturn( new MapSettings() );
+		lenient().when( settingsManager.getResourceSettings( any( Resource.class ) ) ).thenReturn( new MapSettings() );
 		lenient().when( settingsManager.getProductSettings( any( ProductCard.class ) ) ).thenReturn( new MapSettings() );
 
 		// Product Manager
@@ -92,7 +92,7 @@ public class BaseModTestCase<T extends Module> extends BasePartXenonTestCase {
 		//lenient().when( program.getProductManager() ).thenReturn( productManager );
 
 		// Workspace Manager
-		ThemeMetadata themeMetadata = new ThemeMetadata("test", "Test Theme", true, "file:/test");
+		ThemeMetadata themeMetadata = new ThemeMetadata( "test", "Test Theme", true, "file:/test" );
 		lenient().when( workspaceManager.getThemeMetadata() ).thenReturn( themeMetadata );
 		lenient().when( workspaceManager.themeIdProperty() ).thenReturn( new SimpleStringProperty( WorkspaceManager.DEFAULT_THEME_ID ) );
 
