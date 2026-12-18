@@ -35,9 +35,11 @@ public abstract class BaseXenonTestCase extends BaseForAllTests {
 		super.setup();
 
 		if( OperatingSystem.isWindows() ) {
-			System.setProperty( "jpackage.app-path", "C:\\Program Files\\Xenon\\Xenon.exe" );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "C:\\Program Files\\Xenon\\Xenon.exe" );
+		} else if( OperatingSystem.isMac() ) {
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "/Applications/Xenon.app" );
 		} else {
-			System.setProperty( "jpackage.app-path", "/opt/xenon/bin/Xenon" );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "/opt/xenon/bin/Xenon" );
 		}
 
 		// Remove the existing program data folder
