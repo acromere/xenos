@@ -24,6 +24,13 @@ import static com.acromere.xenon.test.ProgramTestConfig.LONG_TIMEOUT;
  */
 public abstract class BaseXenonTestCase extends BaseForAllTests {
 
+	public static final String SAMPLE_PROGRAM_HOME = "/opt/xenon";
+	public static final String SAMPLE_PROGRAM_HOME_MACOS = "/Applications/Xenon.app";
+	public static final String SAMPLE_PROGRAM_HOME_WINDOWS = "C:\\Program Files\\Xenon";
+	public static final String SAMPLE_PROGRAM_LAUNCHER = SAMPLE_PROGRAM_HOME  + "/bin/xenon";
+	public static final String SAMPLE_PROGRAM_LAUNCHER_MACOS = SAMPLE_PROGRAM_HOME_MACOS + "/Contents/MacOS/Xenon";
+	public static final String SAMPLE_PROGRAM_LAUNCHER_WINDOWS = SAMPLE_PROGRAM_HOME_WINDOWS + "\\Xenon.exe";
+
 	private Xenon program;
 
 	static {
@@ -32,15 +39,18 @@ public abstract class BaseXenonTestCase extends BaseForAllTests {
 
 	@BeforeEach
 	protected void setup() throws Exception {
-		super.setup();
-
 		if( OperatingSystem.isWindows() ) {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "C:\\Program Files\\Xenon\\Xenon.exe" );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_WINDOWS );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER_WINDOWS );
 		} else if( OperatingSystem.isMac() ) {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "/Applications/Xenon.app" );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_MACOS );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER_MACOS );
 		} else {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, "/opt/xenon/bin/Xenon" );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME );
+			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER );
 		}
+
+		super.setup();
 
 		// Remove the existing program data folder
 		String suffix = "-" + XenonMode.TEST;
