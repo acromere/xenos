@@ -14,7 +14,7 @@ public class BaseXenonTestCaseTest extends BaseXenonTestCase {
 		} else if( OperatingSystem.isMac() ) {
 			assertThat( System.getProperty( OperatingSystem.JPACKAGE_APP_PATH ) ).isEqualTo( "/Applications/Xenon.app" );
 		} else {
-			assertThat( System.getProperty( OperatingSystem.JPACKAGE_APP_PATH ) ).isEqualTo( "/opt/xenon/bin/Xenon" );
+			assertThat( System.getProperty( OperatingSystem.JPACKAGE_APP_PATH ) ).isEqualTo( "/opt/xenon/bin/xenon" );
 		}
 	}
 
